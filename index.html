@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Visit | Auto Showcase</title>
+  <style>
+    :root {
+      --primary: #0d3b66;
+      --secondary: #f4d35e;
+      --background: #f8fafc;
+      --text: #1f2937;
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: radial-gradient(circle at top left, rgba(243, 201, 80, 0.15), transparent 35%),
+                  linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      margin: 0 0 1rem;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin: 0 0 1.75rem;
+      color: #4b5563;
+    }
+
+    .hero a {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.95rem 1.7rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .hero a:hover {
+      transform: translateY(-2px);
+      background: #0b2f57;
+    }
+
+    .features {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      min-height: 180px;
+    }
+
+    .feature-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: #52525b;
+    }
+
+    section {
+      padding: 2rem 0;
+    }
+
+    .inventory {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .inventory-card {
+      background: var(--card);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(15, 23, 42, 0.04);
+    }
+
+    .inventory-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .inventory-card-content {
+      padding: 1.3rem;
+    }
+
+    .inventory-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .inventory-card p {
+      margin: 0 0 1rem;
+      color: #475569;
+    }
+
+    .inventory-card span {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .schedule {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .schedule-text h2,
+    .contact h2 {
+      margin-top: 0;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+    }
+
+    .schedule-form {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .schedule-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .schedule-form input,
+    .schedule-form select,
+    .schedule-form textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      font: inherit;
+    }
+
+    .schedule-form textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .schedule-form button {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .schedule-form button:hover {
+      background: #0a2d52;
+    }
+
+    .contact {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .contact-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 840px) {
+      .schedule {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <p style="text-transform: uppercase; letter-spacing: 0.2em; color: #0d3b66; font-weight: 700; margin-bottom: 1rem;">Auto Showcase</p>
+      <h1>Book a personalized car visit and discover your next ride.</h1>
+      <p>Explore premium models, compare features, and schedule an in-person or virtual visit with our expert sales team.</p>
+      <a href="#schedule">Schedule a Visit</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Premium inventory</h3>
+          <p>Browse a curated selection of the latest sedans, SUVs, electric vehicles, and luxury models.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Flexible test drives</h3>
+          <p>Reserve time for a test drive, showroom tour, or virtual walkaround at your convenience.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Dedicated support</h3>
+          <p>Our specialists are ready to guide you through financing options, features, and warranty coverage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:1rem;">Featured cars</h2>
+      <div class="inventory">
+        <article class="inventory-card">
+          <img src="https://images.unsplash.com/photo-1511918984145-48de785d4c4f?auto=format&fit=crop&w=1200&q=80" alt="Red sports car" />
+          <div class="inventory-card-content">
+            <h3>2026 Velocity GT</h3>
+            <p>Sport-inspired exterior, advanced driver assist, and a luxury interior designed for performance.</p>
+            <span>Available now</span>
+          </div>
+        </article>
+        <article class="inventory-card">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt="Silver SUV" />
+          <div class="inventory-card-content">
+            <h3>2026 Orion SUV</h3>
+            <p>Spacious seating, intelligent cargo flexibility, and modern premium comfort for families.</p>
+            <span>Book a visit</span>
+          </div>
+        </article>
+        <article class="inventory-card">
+          <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1200&q=80" alt="Electric car" />
+          <div class="inventory-card-content">
+            <h3>2026 Aurora EV</h3>
+            <p>Zero emissions with fast charging, generous range, and a high-tech cockpit built for the future.</p>
+            <span>Virtual tour</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="schedule">
+        <div class="schedule-text">
+          <h2>Reserve a visit in minutes</h2>
+          <p>Choose a convenient date, select your preferred car, and let us prepare a custom walkthrough for your visit.</p>
+        </div>
+
+        <form class="schedule-form">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+          <label for="model">Preferred car model</label>
+          <select id="model" name="model" required>
+            <option value="">Select a model</option>
+            <option>Velocity GT</option>
+            <option>Orion SUV</option>
+            <option>Aurora EV</option>
+            <option>Other models</option>
+          </select>
+
+          <label for="date">Visit date</label>
+          <input type="date" id="date" name="date" required />
+
+          <label for="notes">Additional requests</label>
+          <textarea id="notes" name="notes" placeholder="Tell us what you'd like to see or test."></textarea>
+
+          <button type="submit">Request Visit</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:1rem;">Why choose Auto Showcase?</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Transparent pricing</h3>
+          <p>Get clear pricing and no hidden fees, so you can compare vehicles with confidence.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Certified vehicles</h3>
+          <p>Every vehicle is inspected and reconditioned by experts before your visit.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Personalized visits</h3>
+          <p>We tailor each appointment to your needs, whether you want a quick test drive or a full review.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="contact-card">
+        <strong>Visit us</strong>
+        <p>123 Auto Lane<br />Cityview, CA 90210</p>
+      </div>
+      <div class="contact-card">
+        <strong>Call us</strong>
+        <p>(555) 324-7890</p>
+      </div>
+      <div class="contact-card">
+        <strong>Email</strong>
+        <p>appointments@autoshows.com</p>
+      </div>
+      <div class="contact-card">
+        <strong>Hours</strong>
+        <p>Mon-Fri: 9am - 7pm<br />Sat: 10am - 5pm</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Auto Showcase. Your next car visit starts here.
+  </footer>
+</body>
+</html>
